@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aberdeen NLP Seminar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a friendly department noticeboard — clear, calm, practical.
+   IDEA: the printed term card pinned by the seminar room door: one big "next up" ticket, then the week list.
+   PICTURE: the next-seminar ticket, large, on a deep North Sea band; the timetable is the working thing.
+   COLOUR: North Sea blue #0d2f45 band, white paper, granite grey lines, one signal coral accent #ff5a36.
+   TYPE: Space Grotesk 600/700 for titles and dates, Inter for text. LAYOUT: band hero, then Upcoming / Book / Archive / Join. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#08141c);--ink:light-dark(#0e1a22,#e8eef2);--mute:light-dark(#55636d,#9fb0bb);
+--line:light-dark(#dfe4e8,#1f3341);--sea:light-dark(#0d2f45,#0b2333);--seaink:#eaf3f8;--tint:light-dark(#f1f5f8,#0e1f2b);
+--acc:#ff5a36;--accink:light-dark(#c73a1a,#ff8466);--ok:light-dark(#0f7a55,#4fd1a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.dt{font-family:"Space Grotesk",Inter,sans-serif}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 14px;text-wrap:balance;font-weight:700}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.1;margin:0 0 6px;text-wrap:balance}
+h3{font-size:18px;margin:0}
+a{color:var(--accink)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--sea);color:var(--seaink);border-bottom:1px solid #ffffff1a}
+nav .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:10px max(5vw,16px)}
+nav b{font-family:"Space Grotesk";font-size:17px;margin-right:auto}
+nav a{color:var(--seaink);text-decoration:none;font-size:15px;padding:8px 2px;opacity:.85}nav a:hover{opacity:1;text-decoration:underline}
+.hero{background:var(--sea);color:var(--seaink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{color:#c4d6e1;max-width:52ch;margin:0 0 22px;font-size:17px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.facts span{border:1px solid #ffffff33;border-radius:99px;padding:5px 12px;font-size:14px;color:#dbe8ef}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:10px;border:0;font:600 16px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn.acc{background:var(--acc);color:#fff}.btn.acc:hover{background:#e8492a}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+.btn.small{min-height:36px;padding:6px 12px;font-size:14px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,.slot:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.ticket{background:#fff;color:#0e1a22;border-radius:18px;padding:clamp(20px,3vw,34px);box-shadow:0 24px 60px -20px #000a;position:relative;overflow:hidden}
+.ticket:before{content:"";position:absolute;inset:0 auto 0 0;width:10px;background:var(--acc)}
+.ticket .lbl{font-size:14px;color:#55636d;font-weight:600;margin-bottom:6px}
+.ticket .big{font-family:"Space Grotesk";font-weight:700;font-size:clamp(40px,6vw,64px);line-height:1;letter-spacing:-.02em}
+.ticket .when{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;margin-bottom:18px}
+.ticket .when span{font-size:18px;color:#33424c;font-weight:500}
+.ticket h3{font-size:clamp(20px,2.4vw,26px);line-height:1.2;margin:6px 0 10px;text-wrap:balance}
+.ticket .who{color:#33424c}
+.ticket .after{margin-top:20px;padding-top:14px;border-top:1px dashed #c9d2d8;font-size:15px;color:#55636d}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--tint);color:var(--ink);border:1px solid var(--line)}
+.ticket .tag{background:#fff1ec;color:#a8321a;border-color:#ffd2c4}
+.lead{color:var(--mute);margin:0 0 24px;max-width:70ch}
+/* week list */
+.weeks{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.weeks li{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:6px 22px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+.dt{font-weight:600;font-size:20px;line-height:1.15}.dt small{display:block;font:500 14px Inter;color:var(--mute);margin-top:3px}
+.weeks .t{font-weight:600;margin:4px 0 2px;overflow-wrap:anywhere}.weeks .m{color:var(--mute);font-size:15px}
+.weeks li.open .t{color:var(--mute);font-weight:500}
+@media(max-width:600px){.weeks li{grid-template-columns:5.6em minmax(0,1fr)}.weeks li>.side{grid-column:2}}
+/* booking */
+.book{background:var(--tint);border-block:1px solid var(--line)}
+.bookgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.slot{background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:44px}
+.slot .d{font-family:"Space Grotesk";font-weight:600;font-size:19px;display:block}
+.slot .s{font-size:14px;color:var(--mute)}
+.slot.taken{cursor:default;opacity:.7;border-style:dashed}.slot.taken .s{color:var(--ink)}
+.slot.sel{border-color:var(--acc);box-shadow:0 0 0 3px #ff5a3633}
+.slot:not(.taken):hover{border-color:var(--accink)}
+form.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.4vw,28px);display:grid;gap:14px}
+label{display:grid;gap:5px;font-weight:600;font-size:14px}
+input,select,textarea{font:16px Inter,sans-serif;padding:10px 12px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+textarea{min-height:76px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.msg{font-size:15px;min-height:1.4em}.msg.err{color:var(--accink)}.msg.ok{color:var(--ok)}
+.note{font-size:14px;color:var(--mute)}
+/* archive */
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}.tools input{flex:1 1 240px}.tools select{flex:0 1 220px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--line)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.date{white-space:nowrap;font-family:"Space Grotesk";font-weight:600}
+td a{overflow-wrap:anywhere}
+.count{font-size:14px;color:var(--mute);margin-top:10px}
+/* join */
+.join .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px)}
+.step{border:1px solid var(--line);border-radius:16px;padding:22px}
+.step .n{font-family:"Space Grotesk";font-weight:700;color:var(--accink);font-size:15px;margin-bottom:6px}
+.code{display:flex;gap:8px;align-items:stretch;margin:10px 0}
+.code code{flex:1;background:var(--tint);border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+footer{background:var(--sea);color:#c4d6e1;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}footer a{color:#fff}
+@media(max-width:860px){.hero .wrap,.bookgrid,.join .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}nav b{flex-basis:100%}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav><div class="wrap"><b>Aberdeen NLP Seminar</b><a href="#upcoming">Upcoming</a><a href="#book">Book a slot</a><a href="#archive">Past seminars</a><a href="#join">Weekly email</a></div></nav>
+
+<header class="hero band"><div class="wrap">
+  <div>
+    <h1>Aberdeen NLP Seminar</h1>
+    <p>A weekly meeting of the natural language generation and NLP group at the University of Aberdeen: paper readings, thesis chapters, dry runs, mock defences and invited talks.</p>
+    <div class="facts"><span>Wednesdays</span><span>15:00 from December (was 16:00)</span><span>Meston building + Microsoft Teams</span></div>
+    <div class="row"><a class="btn acc" href="#join">Get the weekly email</a><a class="btn ghost" href="#book">Book a discussion slot</a></div>
+  </div>
+  <div class="ticket" id="next" aria-live="polite"></div>
+</div></header>
+
+<section class="band" id="upcoming"><div class="wrap">
+  <h2>Upcoming</h2>
+  <p class="lead">The term card for the coming weeks. Open weeks can be claimed in <a href="#book">Book a slot</a>; room details go out in the weekly email.</p>
+  <ul class="weeks" id="weeks"></ul>
+</div></section>
+
+<section class="band book" id="book"><div class="wrap">
+  <h2>Book a discussion slot</h2>
+  <p class="lead">Pick an open Wednesday, then tell the group what you will present. Bookings appear for everyone straight away; you can cancel your own.</p>
+  <div class="bookgrid">
+    <div><div class="slots" id="slots" role="list"></div><p class="note" id="dbnote"></p></div>
+    <form class="card" id="bf" novalidate>
+      <div><h3 id="fh">Choose a date on the left</h3><p class="note" id="fsub" style="margin:4px 0 0">Then fill in the details.</p></div>
+      <label>Presenter(s)<input id="fName" maxlength="120" required placeholder="Your name"></label>
+      <div class="two">
+        <label>Session type<select id="fType"><option>Paper reading</option><option>Thesis reading</option><option>Dry run</option><option>Mock thesis defense</option><option>Invited talk</option><option>Group discussion</option><option>Other</option></select></label>
+        <label>Moderator (optional)<input id="fMod" maxlength="80"></label>
+      </div>
+      <label>Title / topic<input id="fTitle" maxlength="240" placeholder="Paper or talk title"></label>
+      <label>Link (https://, optional)<input id="fLink" maxlength="400" inputmode="url" placeholder="https://arxiv.org/abs/…"></label>
+      <label>Notes (optional)<textarea id="fNotes" maxlength="500" placeholder="e.g. may need two hours"></textarea></label>
+      <div class="row"><button class="btn acc" id="fGo" type="submit" disabled>Book this slot</button></div>
+      <div class="msg" id="fMsg" role="status"></div>
+    </form>
+  </div>
+</div></section>
+
+<section class="band" id="archive"><div class="wrap">
+  <h2>Past seminars</h2>
+  <p class="lead">The 2026 log so far. Older sessions are in the <a href="https://docs.google.com/spreadsheets/d/1-yYQiaSzqM42VR2bjCq08hmbJ7wzx8-aMN4YP94AGEs/edit?gid=37172826#gid=37172826">seminar spreadsheet</a> under “Former presentations”.</p>
+  <div class="tools"><input id="q" type="search" placeholder="Search title, speaker or notes" aria-label="Search past seminars"><select id="ft" aria-label="Filter by type"><option value="">All session types</option></select></div>
+  <table class="stack"><thead><tr><th>Date</th><th>Type</th><th>Speaker(s)</th><th>Topic</th><th>Links &amp; notes</th></tr></thead><tbody id="arch"></tbody></table>
+  <p class="count" id="cnt"></p>
+</div></section>
+
+<section class="band join" id="join" style="background:var(--tint);border-top:1px solid var(--line)"><div class="wrap">
+  <div>
+    <h2>Get the weekly seminar email</h2>
+    <p class="lead">Announcements go out each week through the ABERDEEN-NLG JISCMail list: speaker, topic, room and the Teams link. Anyone can join, inside or outside the university.</p>
+  </div>
+  <div style="display:grid;gap:14px">
+    <div class="step"><div class="n">Option 1 — web form</div><h3>Subscribe on JISCMail</h3><p class="note">Enter your name and email on the list page and confirm from the email JISCMail sends you.</p><a class="btn acc" href="https://www.jiscmail.ac.uk/cgi-bin/WA-JISC.exe?SUBED1=ABERDEEN-NLG&amp;A=1">Open the subscribe page</a></div>
+    <div class="step"><div class="n">Option 2 — by email</div><h3>Send one line to LISTSERV</h3><p class="note">Email <b>LISTSERV@JISCMAIL.AC.UK</b> with an empty subject and this as the message body, using your own name:</p>
+      <div class="code"><code id="cmd">SUBSCRIBE ABERDEEN-NLG Firstname Lastname</code><button class="btn ghost small" id="cp" type="button">Copy</button></div>
+      <p class="note">To leave later, send <code>SIGNOFF ABERDEEN-NLG</code> to the same address.</p></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap"><span>Aberdeen NLP Seminar · University of Aberdeen</span><span><a href="https://www.jiscmail.ac.uk/cgi-bin/WA-JISC.exe?SUBED1=ABERDEEN-NLG&amp;A=1">ABERDEEN-NLG list</a> · <a href="https://docs.google.com/spreadsheets/d/1-yYQiaSzqM42VR2bjCq08hmbJ7wzx8-aMN4YP94AGEs/edit?gid=37172826#gid=37172826">Seminar spreadsheet</a></span></div></footer>
+
+<script>
+{
+const S=[
+["2026-07-01","Organisation","16:00","Wei Zhao","","Moderator: Ehud Reiter · Meston 243 + Teams"],
+["2026-07-08","Paper reading","16:00","","Safety is Contextual, LLM-Judges Are Not: Navigating the Rigid Priors of Evaluators","Moderator: Ehud Reiter · Meston 243 + Teams"],
+["2026-07-15","Thesis reading","16:00","Adarsa","Out-of-distribution Explanation - A Conversational XAI Approach",""],
+["2026-07-22","Paper reading","16:00","Yujun","Ouvia: A User-centered Framework for Measuring Usability of Speech Translation in Real-World Communication Scenarios","https://arxiv.org/abs/2606.06177"],
+["2026-07-29","Invited talk","16:00","Joe Stacey","Lessons for Reliable Out-of-Distribution Uncertainty Quantification","Moderator: Wei Zhao · Teams / Meston 203"],
+["2026-08-05","Paper reading","16:00","Adarsa, Dave, Yujun (group discussion)","3 papers in qualitative research for HCI","https://dl.acm.org/doi/epdf/10.1145/3359174 https://dl.acm.org/doi/pdf/10.1145/3544548.3581203 https://dl.acm.org/doi/epdf/10.1145/3633200"],
+["2026-08-19","Paper reading","16:00","Yujun","Sustaining Human Agency, Attending to Its Cost: An Investigation into Generative AI Design for Non-Native Speakers' Language Use","https://dl.acm.org/doi/10.1145/3706598.3713626"],
+["2026-09-09","Mock thesis defense","16:00","Summer","Designing and Evaluating Natural Language Processing Tools for Patient-Centred Communication in Cancer Care","Two-hour session"],
+["2026-09-16","Paper reading","16:00","Yujun","Locating Translation as a Craft in the Age of AI Translation","https://arxiv.org/abs/2604.00758"],
+["2026-09-23","Paper reading","16:00","Ehud","Living with AI Companions: Sustained AI Companionship Predicts Lower Well-Being Through Lower Human Interaction","https://arxiv.org/abs/2609.07243v1"],
+["2026-09-30","Dry run","16:00","Adarsa, Yujun","DialogGuard: Multi-Agent Psychosocial Safety Evaluation Interface of Sensitive LLM Responses","ACL 2026 demo"],
+["2026-10-14","Thesis reading","16:00","Barkavi","The LLM-as-judge section of the thesis",""],
+["2026-10-21","Dry run","16:00","","INLG dry run","INLG in Utrecht, 17–21 October"],
+["2026-11-04","Mock thesis defense","16:00","Adarsa","",""],
+["2026-11-11","Invited talk","16:00","Dr Yulong Chen","","UoA Computing Science Department Seminar"],
+["2026-11-25","Paper reading","16:00","Yujun","Beyond \"To whom it may concern\": Tailoring Machine Translation to Audience and Intent","https://aclanthology.org/2026.emnlp-main.2523.pdf"],
+["2026-12-02","Paper reading","16:00","Adarsa","",""],
+["2026-12-09","Paper reading","15:00","Barkavi","Reviewing the Reviewer: LLM-Assisted Reviewer Feedback Generation for Guideline Compliance","https://aclanthology.org/2026.emnlp-main.1317.pdf"]
+];
+const OPEN=["2026-12-16","2026-12-23","2027-01-06","2027-01-13","2027-01-20","2027-01-27","2027-02-03","2027-02-10","2027-02-17","2027-02-24","2027-03-03","2027-03-10","2027-03-17","2027-03-24","2027-03-31"];
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=new Date();const todayISO=new Date(today.getTime()-today.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const d=iso=>new Date(iso+'T12:00:00');
+const fmt=(iso,o)=>d(iso).toLocaleDateString('en-GB',o);
+const dShort=iso=>fmt(iso,{day:'numeric',month:'short'});
+const linkify=s=>esc(s).split(/\s+/).map(w=>/^https:\/\/\S+$/.test(w)?`<a href="${w}" rel="noopener">${w.replace(/^https:\/\/(www\.)?/,'').slice(0,38)}${w.length>46?'…':''}</a>`:w).join(' ');
+let bookings={},myId=null,canEdit=false,db=null,sel=null,writable=true;
+
+function upcoming(){
+  const fixed=S.filter(r=>r[0]>=todayISO).map(r=>({date:r[0],type:r[1],time:r[2],who:r[3],title:r[4],notes:r[5]}));
+  const open=OPEN.filter(x=>x>=todayISO).map(x=>{const b=bookings[x];return b?{date:x,type:b.type,time:'15:00',who:b.name,title:b.title,notes:[b.mod?'Moderator: '+b.mod:'',b.link,b.notes].filter(Boolean).join(' '),booked:true}:{date:x,time:'15:00',open:true}});
+  return [...fixed,...open].sort((a,b)=>a.date<b.date?-1:1);
+}
+function renderNext(){
+  const u=upcoming();const n=u.find(x=>!x.open);const t=$('next');
+  if(!n){t.innerHTML='<div class="lbl">Next seminar</div><h3>No seminar scheduled yet</h3><p class="who">Be the first: book an open Wednesday.</p>';return}
+  const after=u.filter(x=>x!==n&&x.date>n.date).slice(0,2);
+  t.innerHTML=`<div class="lbl">Next seminar</div><div class="when"><div class="big">${esc(fmt(n.date,{weekday:'short',day:'numeric',month:'short'}))}</div><span>${esc(n.time)}</span></div>
+  <span class="tag">${esc(n.type||'Seminar')}</span><h3>${esc(n.title||'Topic to be announced')}</h3><div class="who">${n.who?'With '+esc(n.who):'Speaker to be confirmed'}</div>
+  ${after.length?`<div class="after">Then: ${after.map(a=>`<b>${esc(dShort(a.date))}</b> ${a.open?'open slot':esc(a.who||a.type)}`).join(' · ')}</div>`:''}`;
+}
+function renderWeeks(){
+  $('weeks').innerHTML=upcoming().slice(0,10).map(x=>x.open?`<li class="open"><div class="dt">${esc(dShort(x.date))}<small>${esc(x.time)}</small></div><div><p class="t">Open slot</p></div><div class="side"><a class="btn ghost small" href="#book" data-pick="${esc(x.date)}">Book</a></div></li>`
+  :`<li><div class="dt">${esc(dShort(x.date))}<small>${esc(x.time)}</small></div><div><span class="tag">${esc(x.type||'Seminar')}</span><p class="t">${esc(x.title||'Topic to be announced')}</p><div class="m">${x.who?esc(x.who):'Speaker TBC'}${x.notes?' · '+linkify(x.notes):''}</div></div><div class="side">${x.booked?'<span class="note">Booked here</span>':''}</div></li>`).join('');
+}
+function renderSlots(){
+  const list=OPEN.filter(x=>x>=todayISO);
+  $('slots').innerHTML=list.map(x=>{const b=bookings[x];const mine=b&&(b.by===myId||canEdit)&&myId;
+    return b?`<div class="slot taken" role="listitem"><span class="d">${esc(dShort(x))}</span><span class="s">${esc(b.name)} · ${esc(b.type)}</span>${mine?`<div style="margin-top:8px"><button type="button" class="btn ghost small" data-cancel="${esc(x)}">Cancel</button></div>`:''}</div>`
+    :`<button type="button" role="listitem" class="slot${sel===x?' sel':''}" data-date="${esc(x)}"${writable?'':' disabled'}><span class="d">${esc(dShort(x))}</span><span class="s">${esc(fmt(x,{weekday:'long'}))} · open</span></button>`}).join('');
+}
+function choose(x){
+  if(bookings[x]||!writable)return;sel=x;$('fh').textContent='Booking '+fmt(x,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  $('fsub').textContent='15:00 · Meston + Teams';$('fGo').disabled=!db;$('fMsg').textContent='';$('fMsg').className='msg';renderSlots();
+}
+function renderAll(){renderNext();renderWeeks();renderSlots()}
+
+/* archive */
+const past=S.filter(r=>r[0]<todayISO).reverse();
+[...new Set(past.map(r=>r[1]))].sort().forEach(t=>{const o=document.createElement('option');o.value=t;o.textContent=t;$('ft').appendChild(o)});
+function renderArch(){
+  const q=$('q').value.trim().toLowerCase(),t=$('ft').value;
+  const rows=past.filter(r=>(!t||r[1]===t)&&(!q||r.join(' ').toLowerCase().includes(q)));
+  $('arch').innerHTML=rows.map(r=>`<tr><td class="date">${esc(fmt(r[0],{day:'numeric',month:'short',year:'numeric'}))}</td><td>${esc(r[1])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td>${linkify(r[5])}</td></tr>`).join('')||'<tr><td colspan="5">No sessions match.</td></tr>';
+  $('cnt').textContent=`${rows.length} of ${past.length} sessions shown`;
+}
+$('q').addEventListener('input',renderArch);$('ft').addEventListener('change',renderArch);renderArch();
+
+document.addEventListener('click',e=>{
+  const s=e.target.closest('[data-date]');if(s){choose(s.dataset.date);return}
+  const p=e.target.closest('[data-pick]');if(p){choose(p.dataset.pick)}
+  const c=e.target.closest('[data-cancel]');if(c)cancel(c.dataset.cancel);
+});
+$('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('cmd').textContent);$('cp').textContent='Copied'}catch{$('cp').textContent='Select & copy'}setTimeout(()=>$('cp').textContent='Copy',2000)});
+
+function msg(t,k){$('fMsg').textContent=t;$('fMsg').className='msg '+(k||'')}
+$('bf').addEventListener('submit',async e=>{
+  e.preventDefault();if(!db||!sel)return;
+  const name=$('fName').value.trim(),link=$('fLink').value.trim();
+  if(!name){msg('Please add the presenter name.','err');$('fName').focus();return}
+  if(link&&!/^https:\/\/\S+$/.test(link)){msg('Links need to start with https://','err');$('fLink').focus();return}
+  const date=sel,ref=db.doc('bookings/'+date);$('fGo').disabled=true;msg('Booking…');
+  try{
+    const l=await ref.acquire({holder:myId||('t'+Math.random()),ttlMs:5000});
+    if(!l.acquired){msg('Someone is booking this date right now. Try another one.','err');$('fGo').disabled=false;return}
+    const cur=await ref.get();
+    if(cur.exists&&cur.data().name){msg('Sorry, that date was just taken.','err');sel=null;renderSlots();return}
+    await ref.set({date,name,type:$('fType').value,title:$('fTitle').value.trim(),link,mod:$('fMod').value.trim(),notes:$('fNotes').value.trim(),by:myId||'',at:new Date().toISOString()});
+    msg('Booked '+fmt(date,{weekday:'long',day:'numeric',month:'long'})+'. It now shows for everyone.','ok');
+    sel=null;$('bf').reset();$('fh').textContent='Choose a date on the left';$('fsub').textContent='Then fill in the details.';
+  }catch(err){if(err&&err.code==='invalid_argument'){writable=false;msg('Your access to this page is view-only, so you can’t book here. Ask the organiser for Contributor access.','err')}else msg('Could not save the booking. Please try again.','err');$('fGo').disabled=false}
+});
+async function cancel(date){
+  try{await db.doc('bookings/'+date).delete();msg('Booking for '+dShort(date)+' cancelled.','ok')}catch{msg('Could not cancel that booking.','err')}
+}
+renderAll();
+
+(async()=>{
+  let c=window.claude;
+  for(let i=0;i<40&&!(c&&c.use);i++){await new Promise(r=>setTimeout(r,250));c=window.claude}
+  if(!c||!c.use){$('dbnote').textContent='Booking works when this page is opened on claude.ai while signed in.';return}
+  const [D,U]=await Promise.all([c.use('db'),c.use('user')]);
+  if(U){try{myId=await U.id();canEdit=!!(await U.canEdit());const w=await U.can('data.write');if(w===false)writable=false}catch{}}
+  if(!D){$('dbnote').textContent='Bookings can’t be loaded in this view. Sign in on claude.ai to book a slot.';return}
+  db=D;if(!writable)$('dbnote').textContent='You have view-only access, so you can see bookings but not add one.';
+  if(sel)$('fGo').disabled=false;
+  const timer=setTimeout(()=>{$('dbnote').textContent='Bookings can’t be reached yet; what you see may be out of date.'},10000);
+  db.collection('bookings').onSnapshot(snap=>{
+    const b={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.name&&OPEN.includes(x.id))b[x.id]=v});bookings=b;
+    if(!snap.metadata.fromCache){clearTimeout(timer);if(writable)$('dbnote').textContent=''}
+    if(sel&&bookings[sel])sel=null;renderAll();
+  },()=>{clearTimeout(timer);$('dbnote').textContent='Bookings are unavailable right now.'});
+})();
+}
+</script>
+</body>
+</html>
