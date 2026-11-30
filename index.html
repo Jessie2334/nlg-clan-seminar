@@ -221,13 +221,14 @@ const d=iso=>new Date(iso+'T12:00:00');
 const fmt=(iso,o)=>d(iso).toLocaleDateString('en-GB',o);
 const dShort=iso=>fmt(iso,{day:'numeric',month:'short'});
 const linkify=s=>esc(s).split(/\s+/).map(w=>/^https:\/\/\S+$/.test(w)?`<a href="${w}" rel="noopener">${w.replace(/^https:\/\/(www\.)?/,'').slice(0,38)}${w.length>46?'…':''}</a>`:w).join(' ');
-const SCRIPT_URL='https://script.google.com/macros/s/AKfycbyrVgGEPY5qeVu66O6sUlofenJIUzIwruugZtOgC6fkVesZzcMh9E5_glfg3m6ONzOc/exec';
+const SCRIPT_URL='https://script.google.com/macros/s/AKfycbyY9LGy3t5DJ7Ek2WtCQJxawX-38eBAYqpziFrVwMbJR_PgVUKwYHGKC4DohUVULdzh/exec';
 const live=/^https:\/\/script\.google\.com\//.test(SCRIPT_URL);
-let bookings={},myId=null,canEdit=false,db=live,sel=null,writable=true;
+let bookings={},myId=null,canEdit=false,db=live,sel=null,writable=false;
+let saving=false, loadVersion=0;
 
 function upcoming(){
   const fixed=S.filter(r=>r[0]>=todayISO).map(r=>({date:r[0],type:r[1],time:r[2],who:r[3],title:r[4],notes:r[5]}));
-  const open=OPEN.filter(x=>x>=todayISO).map(x=>{const b=bookings[x];return b?{date:x,type:b.type,time:'15:00',who:b.name,title:b.title,notes:[b.mod?'Moderator: '+b.mod:'',b.link,b.notes].filter(Boolean).join(' '),booked:true}:{date:x,time:'15:00',open:true}});
+  const open=OPEN.filter(x=>x>=todayISO && (writable || bookings[x])).map(x=>{const b=bookings[x];return b?{date:x,type:b.type,time:'15:00',who:b.name,title:b.title,notes:[b.mod?'Moderator: '+b.mod:'',b.link,b.notes].filter(Boolean).join(' '),booked:true}:{date:x,time:'15:00',open:true}});
   return [...fixed,...open].sort((a,b)=>a.date<b.date?-1:1);
 }
 function renderNext(){
@@ -239,17 +240,17 @@ function renderNext(){
   ${after.length?`<div class="after">Then: ${after.map(a=>`<b>${esc(dShort(a.date))}</b> ${a.open?'open slot':esc(a.who||a.type)}`).join(' · ')}</div>`:''}`;
 }
 function renderWeeks(){
-  $('weeks').innerHTML=upcoming().slice(0,10).map(x=>x.open?`<li class="open"><div class="dt">${esc(dShort(x.date))}<small>${esc(x.time)}</small></div><div><p class="t">Open slot</p></div><div class="side"><a class="btn ghost small" href="#book" data-pick="${esc(x.date)}">Book</a></div></li>`
-  :`<li><div class="dt">${esc(dShort(x.date))}<small>${esc(x.time)}</small></div><div><span class="tag">${esc(x.type||'Seminar')}</span><p class="t">${esc(x.title||'Topic to be announced')}</p><div class="m">${x.who?esc(x.who):'Speaker TBC'}${x.notes?' · '+linkify(x.notes):''}</div></div><div class="side">${x.booked?'<span class="note">Booked here</span>':''}</div></li>`).join('');
+  $('weeks').innerHTML=upcoming().filter((week,index)=>index<10 || !week.open).map(x=>x.open?`<li class="open"><div class="dt">${esc(dShort(x.date))}<small>${esc(x.time)}</small></div><div><p class="t">Open slot</p></div><div class="side"><a class="btn ghost small" href="#book" data-pick="${esc(x.date)}">Book</a></div></li>`
+  :`<li id="session-${esc(x.date)}"><div class="dt">${esc(dShort(x.date))}<small>${esc(x.time)}</small></div><div><span class="tag">${esc(x.type||'Seminar')}</span><p class="t">${esc(x.title||'Topic to be announced')}</p><div class="m">${x.who?esc(x.who):'Speaker TBC'}${x.notes?' · '+linkify(x.notes):''}</div></div><div class="side">${x.booked?'<span class="note">Booked here</span>':''}</div></li>`).join('');
 }
 function renderSlots(){
   const list=OPEN.filter(x=>x>=todayISO);
   $('slots').innerHTML=list.map(x=>{const b=bookings[x];const mine=b&&(b.by===myId||canEdit)&&myId;
     return b?`<div class="slot taken" role="listitem"><span class="d">${esc(dShort(x))}</span><span class="s">${esc(b.name)} · ${esc(b.type)}</span>${mine?`<div style="margin-top:8px"><button type="button" class="btn ghost small" data-cancel="${esc(x)}">Cancel</button></div>`:''}</div>`
-    :`<button type="button" role="listitem" class="slot${sel===x?' sel':''}" data-date="${esc(x)}"${writable?'':' disabled'}><span class="d">${esc(dShort(x))}</span><span class="s">${esc(fmt(x,{weekday:'long'}))} · open</span></button>`}).join('');
+    :`<button type="button" role="listitem" class="slot${sel===x?' sel':''}" data-date="${esc(x)}"${writable?'':' disabled'}><span class="d">${esc(dShort(x))}</span><span class="s">${esc(fmt(x,{weekday:'long'}))} · ${writable?'open':'availability unknown'}</span></button>`}).join('');
 }
 function choose(x){
-  if(bookings[x]||!writable)return;sel=x;$('fh').textContent='Booking '+fmt(x,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  if(bookings[x]||!writable||saving)return;sel=x;$('fh').textContent='Booking '+fmt(x,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   $('fsub').textContent='15:00 · Meston + Teams';$('fGo').disabled=!db;$('fMsg').textContent='';$('fMsg').className='msg';renderSlots();
 }
 function renderAll(){renderNext();renderWeeks();renderSlots()}
@@ -274,24 +275,63 @@ $('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeTe
 
 function msg(t,k){$('fMsg').textContent=t;$('fMsg').className='msg '+(k||'')}
 $('bf').addEventListener('submit',async e=>{
-  e.preventDefault();if(!live||!sel)return;
+  e.preventDefault();if(!writable||saving||!sel)return;
   const name=$('fName').value.trim(),link=$('fLink').value.trim();
   if(!name){msg('Please add the presenter name.','err');$('fName').focus();return}
   if(link&&!/^https:\/\/\S+$/.test(link)){msg('Links need to start with https://','err');$('fLink').focus();return}
   const date=sel,rec={name,type:$('fType').value,title:$('fTitle').value.trim(),link,mod:$('fMod').value.trim(),notes:$('fNotes').value.trim()};
-  $('fGo').disabled=true;msg('Booking…');
+  saving=true;loadVersion++;$('fGo').disabled=true;msg('Booking…');
   try{
     const r=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({date,...rec,email:$('fEmail').value.trim(),website:$('fWeb').value})});
     const j=await r.json();
-    if(!j.ok){msg(j.error||'Could not save the booking.','err');$('fGo').disabled=false;await load();return}
+    if(!r.ok || !j.ok){msg(j.error||'Could not save the booking.','err');return}
     bookings[date]=rec;
-    msg('Booked '+fmt(date,{weekday:'long',day:'numeric',month:'long'})+'. The organiser has been emailed.','ok');
-    sel=null;$('bf').reset();$('fh').textContent='Choose a date on the left';$('fsub').textContent='Then fill in the details.';renderAll();
-  }catch(err){msg('Could not reach the booking service. Please try again.','err');$('fGo').disabled=false}
+    sel=null;
+    $('bf').reset();
+    $('fh').textContent='Choose a date on the left';
+    $('fsub').textContent='Then fill in the details.';
+    renderAll();
+    const notice=j.organiserNotified?'The organiser has been emailed.':'Please email y.wang2.25@abdn.ac.uk to let the organiser know.';
+    msg('Booked '+fmt(date,{weekday:'long',day:'numeric',month:'long'})+'. '+notice+' ','ok');
+    const view=document.createElement('a');
+    view.href='#session-'+date;
+    view.textContent='View in Upcoming';
+    $('fMsg').appendChild(view);
+  }catch{
+    msg('We could not confirm your booking. Check Upcoming before trying again.','err');
+  }finally{
+    saving=false;
+    $('fGo').disabled=!sel||!writable;
+    load();
+  }
 });
 async function load(){
-  try{const r=await fetch(SCRIPT_URL);const j=await r.json();const b={};(j.bookings||[]).forEach(x=>{if(x&&x.name&&OPEN.includes(x.date))b[x.date]=x});bookings=b;$('dbnote').textContent='';if(sel&&bookings[sel])sel=null;renderAll()}
-  catch{$('dbnote').textContent='Bookings could not be loaded right now; refresh to try again.'}
+  if(saving)return;
+  const version=++loadVersion;
+  try{
+    const response=await fetch(SCRIPT_URL,{cache:'no-store'});
+    const data=await response.json();
+    if(!response.ok || !data.ok || !Array.isArray(data.bookings))throw new Error();
+    if(version!==loadVersion)return;
+    const next={};
+    for(const booking of data.bookings){
+      if(booking && booking.name && OPEN.includes(booking.date))next[booking.date]=booking;
+    }
+    bookings=next;
+    writable=true;
+    $('dbnote').textContent='';
+    if(sel && bookings[sel]){
+      sel=null;
+      $('fh').textContent='Choose another date';
+      $('fsub').textContent='The selected date has already been booked.';
+    }
+  }catch{
+    if(version!==loadVersion)return;
+    writable=false;
+    $('dbnote').textContent='Bookings could not be loaded right now. Refresh to try again.';
+  }
+  $('fGo').disabled=!sel||!writable;
+  renderAll();
 }
 renderAll();
 
