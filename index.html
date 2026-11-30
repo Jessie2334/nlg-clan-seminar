@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aberdeen NLP Seminar</title>
+<title>UoA NLG CLAN seminar</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -93,6 +93,21 @@ td a{overflow-wrap:anywhere}
 .step .n{font-family:"Space Grotesk";font-weight:700;color:var(--accink);font-size:15px;margin-bottom:6px}
 .code{display:flex;gap:8px;align-items:stretch;margin:10px 0}
 .code code{flex:1;background:var(--tint);border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+.ico{width:20px;height:20px;vertical-align:-4px;margin-right:8px}
+.brand{display:inline-flex;align-items:center}
+.hi{width:30px;height:30px;vertical-align:-5px;margin-right:10px}
+.crest{display:flex;gap:10px;margin-bottom:14px}.crest svg{width:60px;height:60px;padding:7px;border-radius:12px;background:#ffffff14;border:1px solid #ffffff26}
+.clan{font-size:17px}.clan b{font-family:"Space Grotesk";color:#fff;font-size:19px}.clan i{color:#9fb8c8}
+.tartan{height:28px;background:
+linear-gradient(90deg,#0000 0 46%,#ff5a3680 46% 50%,#0000 50%) 0 0/48px 100%,
+linear-gradient(0deg,#0000 0 40%,#ff5a3666 40% 50%,#0000 50%) 0 0/100% 14px,
+linear-gradient(90deg,#ffffff00 0 20%,#ffffff2e 20% 24%,#0000 24%) 0 0/48px 100%,
+repeating-linear-gradient(0deg,#1d5a4acc 0 7px,#0000 7px 14px),
+repeating-linear-gradient(90deg,#1d5a4a 0 24px,#0d2f45 24px 48px)}
+.hills{width:100%;max-width:420px;height:auto;display:block;margin:-4px 0 6px}
+:root{--heather:light-dark(#7a4f8f,#b48ccc)}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.crest svg:first-child{animation:sway 4s ease-in-out infinite;transform-origin:50% 90%}
 footer{background:var(--sea);color:#c4d6e1;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}footer a{color:#fff}
 @media(max-width:860px){.hero .wrap,.bookgrid,.join .wrap{grid-template-columns:minmax(0,1fr)}}
@@ -102,27 +117,35 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<nav><div class="wrap"><b>Aberdeen NLP Seminar</b><a href="#upcoming">Upcoming</a><a href="#book">Book a slot</a><a href="#archive">Past seminars</a><a href="#join">Weekly email</a></div></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="thistle" viewBox="0 0 64 64"><path d="M32 62V30" stroke="#3f8a5a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M32 50 C22 46 16 40 12 34 C20 36 26 40 32 46 M32 44 C42 40 48 34 52 28 C44 30 38 34 32 40" fill="#3f8a5a"/><ellipse cx="32" cy="32" rx="11" ry="9" fill="#5aa86f"/><path d="M22 30 L26 34 M42 30 L38 34 M32 23 L32 40 M26 26 L30 38 M38 26 L34 38" stroke="#2f6b45" stroke-width="1.5"/><path d="M23 24 Q24 8 28 14 Q30 4 32 12 Q34 4 36 14 Q40 8 41 24 Q32 20 23 24Z" fill="#9b5fc0"/><path d="M27 22 Q28 12 30 16 M34 16 Q36 12 37 22" stroke="#c99ae6" stroke-width="1.5" fill="none"/></symbol>
+<symbol id="saltire" viewBox="0 0 64 64"><rect x="4" y="14" width="56" height="36" rx="4" fill="#1f5fae"/><path d="M8 17 L56 47 M56 17 L8 47" stroke="#fff" stroke-width="7" stroke-linecap="round"/></symbol>
+<symbol id="pipes" viewBox="0 0 64 64"><path d="M14 34 Q12 54 32 56 Q52 56 50 38 Q48 26 34 28 Q18 28 14 34Z" fill="#c0392b"/><path d="M16 40 Q32 34 48 42 M18 48 Q32 42 46 50" stroke="#1d5a4a" stroke-width="3" fill="none"/><path d="M22 30 L16 4 M30 28 L28 6 M38 28 L42 8" stroke="#3a2a1e" stroke-width="3.5" stroke-linecap="round"/><path d="M14 3h5M26 5h5M40 7h5" stroke="#d9b24c" stroke-width="3" stroke-linecap="round"/><path d="M44 46 L58 60" stroke="#3a2a1e" stroke-width="3.5" stroke-linecap="round"/></symbol>
+<symbol id="scroll" viewBox="0 0 64 64"><rect x="14" y="10" width="36" height="44" rx="3" fill="#e9d9b0"/><rect x="10" y="6" width="44" height="8" rx="4" fill="#c9a65c"/><rect x="10" y="50" width="44" height="8" rx="4" fill="#c9a65c"/><path d="M20 22h24M20 29h24M20 36h18M20 43h22" stroke="#8a6d3b" stroke-width="2.5" stroke-linecap="round"/></symbol>
+</defs></svg>
+<nav><div class="wrap"><b class="brand"><svg class="ico" aria-hidden="true"><use href="#saltire"/></svg>UoA NLG CLAN seminar</b><a href="#upcoming">Upcoming</a><a href="#book">Book a slot</a><a href="#archive">Past seminars</a><a href="#join">Weekly email</a></div></nav>
 
 <header class="hero band"><div class="wrap">
   <div>
-    <h1>Aberdeen NLP Seminar</h1>
-    <p>A weekly meeting of the natural language generation and NLP group at the University of Aberdeen: paper readings, thesis chapters, dry runs, mock defences and invited talks.</p>
+    <div class="crest" aria-hidden="true"><svg><use href="#thistle"/></svg><svg><use href="#saltire"/></svg><svg><use href="#pipes"/></svg></div>
+    <h1>UoA NLG CLAN seminar</h1>
+    <p class="clan"><b>clan</b> <i>/klan/</i> — a kinship group among the Scottish people. Ours is a kinship of people who teach machines to write, gathering every Wednesday to read papers, swap thesis chapters, rehearse talks and welcome visitors to the fireside.</p>
     <div class="facts"><span>Wednesdays</span><span>15:00 from December (was 16:00)</span><span>Meston building + Microsoft Teams</span></div>
     <div class="row"><a class="btn acc" href="#join">Get the weekly email</a><a class="btn ghost" href="#book">Book a discussion slot</a></div>
   </div>
   <div class="ticket" id="next" aria-live="polite"></div>
 </div></header>
+<div class="tartan" aria-hidden="true"></div>
 
 <section class="band" id="upcoming"><div class="wrap">
-  <h2>Upcoming</h2>
+  <h2><svg class="hi" aria-hidden="true"><use href="#thistle"/></svg>Upcoming</h2>
   <p class="lead">The term card for the coming weeks. Open weeks can be claimed in <a href="#book">Book a slot</a>; room details go out in the weekly email.</p>
   <ul class="weeks" id="weeks"></ul>
 </div></section>
 
 <section class="band book" id="book"><div class="wrap">
-  <h2>Book a discussion slot</h2>
-  <p class="lead">Pick an open Wednesday, then tell the group what you will present. Bookings appear for everyone straight away; you can cancel your own.</p>
+  <h2><svg class="hi" aria-hidden="true"><use href="#pipes"/></svg>Book a discussion slot</h2>
+  <p class="lead">Pick an open Wednesday, then tell the group what you will present. Bookings appear for everyone straight away and the organiser gets an email. To change or cancel, reply to the confirmation email.</p>
   <div class="bookgrid">
     <div><div class="slots" id="slots" role="list"></div><p class="note" id="dbnote"></p></div>
     <form class="card" id="bf" novalidate>
@@ -134,6 +157,8 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
       </div>
       <label>Title / topic<input id="fTitle" maxlength="240" placeholder="Paper or talk title"></label>
       <label>Link (https://, optional)<input id="fLink" maxlength="400" inputmode="url" placeholder="https://arxiv.org/abs/…"></label>
+      <label>Your email (optional, for a confirmation)<input id="fEmail" type="email" maxlength="120" autocomplete="email"></label>
+      <input id="fWeb" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
       <label>Notes (optional)<textarea id="fNotes" maxlength="500" placeholder="e.g. may need two hours"></textarea></label>
       <div class="row"><button class="btn acc" id="fGo" type="submit" disabled>Book this slot</button></div>
       <div class="msg" id="fMsg" role="status"></div>
@@ -142,7 +167,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 </div></section>
 
 <section class="band" id="archive"><div class="wrap">
-  <h2>Past seminars</h2>
+  <h2><svg class="hi" aria-hidden="true"><use href="#scroll"/></svg>Past seminars</h2>
   <p class="lead">The 2026 log so far. Older sessions are in the <a href="https://docs.google.com/spreadsheets/d/1-yYQiaSzqM42VR2bjCq08hmbJ7wzx8-aMN4YP94AGEs/edit?gid=37172826#gid=37172826">seminar spreadsheet</a> under “Former presentations”.</p>
   <div class="tools"><input id="q" type="search" placeholder="Search title, speaker or notes" aria-label="Search past seminars"><select id="ft" aria-label="Filter by type"><option value="">All session types</option></select></div>
   <table class="stack"><thead><tr><th>Date</th><th>Type</th><th>Speaker(s)</th><th>Topic</th><th>Links &amp; notes</th></tr></thead><tbody id="arch"></tbody></table>
@@ -151,7 +176,8 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 
 <section class="band join" id="join" style="background:var(--tint);border-top:1px solid var(--line)"><div class="wrap">
   <div>
-    <h2>Get the weekly seminar email</h2>
+    <h2><svg class="hi" aria-hidden="true"><use href="#saltire"/></svg>Get the weekly seminar email</h2>
+    <svg class="hills" viewBox="0 0 400 90" aria-hidden="true"><path d="M0 90 L0 60 Q40 30 80 52 Q120 10 170 40 Q210 18 250 46 Q300 6 350 38 Q380 28 400 44 L400 90Z" fill="var(--heather)" opacity=".35"/><path d="M0 90 L0 72 Q60 48 120 68 Q180 44 240 66 Q300 50 400 70 L400 90Z" fill="var(--heather)" opacity=".6"/><g transform="translate(300 20) scale(.55)"><use href="#thistle"/></g></svg>
     <p class="lead">Announcements go out each week through the ABERDEEN-NLG JISCMail list: speaker, topic, room and the Teams link. Anyone can join, inside or outside the university.</p>
   </div>
   <div style="display:grid;gap:14px">
@@ -162,7 +188,8 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   </div>
 </div></section>
 
-<footer class="band"><div class="wrap"><span>Aberdeen NLP Seminar · University of Aberdeen</span><span><a href="https://www.jiscmail.ac.uk/cgi-bin/WA-JISC.exe?SUBED1=ABERDEEN-NLG&amp;A=1">ABERDEEN-NLG list</a> · <a href="https://docs.google.com/spreadsheets/d/1-yYQiaSzqM42VR2bjCq08hmbJ7wzx8-aMN4YP94AGEs/edit?gid=37172826#gid=37172826">Seminar spreadsheet</a></span></div></footer>
+<div class="tartan" aria-hidden="true"></div>
+<footer class="band"><div class="wrap"><span><svg class="ico" aria-hidden="true"><use href="#thistle"/></svg> UoA NLG CLAN seminar · University of Aberdeen</span><span><a href="https://www.jiscmail.ac.uk/cgi-bin/WA-JISC.exe?SUBED1=ABERDEEN-NLG&amp;A=1">ABERDEEN-NLG list</a> · <a href="https://docs.google.com/spreadsheets/d/1-yYQiaSzqM42VR2bjCq08hmbJ7wzx8-aMN4YP94AGEs/edit?gid=37172826#gid=37172826">Seminar spreadsheet</a></span></div></footer>
 
 <script>
 {
@@ -194,7 +221,9 @@ const d=iso=>new Date(iso+'T12:00:00');
 const fmt=(iso,o)=>d(iso).toLocaleDateString('en-GB',o);
 const dShort=iso=>fmt(iso,{day:'numeric',month:'short'});
 const linkify=s=>esc(s).split(/\s+/).map(w=>/^https:\/\/\S+$/.test(w)?`<a href="${w}" rel="noopener">${w.replace(/^https:\/\/(www\.)?/,'').slice(0,38)}${w.length>46?'…':''}</a>`:w).join(' ');
-let bookings={},myId=null,canEdit=false,db=null,sel=null,writable=true;
+const SCRIPT_URL='https://script.google.com/macros/s/AKfycbyrVgGEPY5qeVu66O6sUlofenJIUzIwruugZtOgC6fkVesZzcMh9E5_glfg3m6ONzOc/exec';
+const live=/^https:\/\/script\.google\.com\//.test(SCRIPT_URL);
+let bookings={},myId=null,canEdit=false,db=live,sel=null,writable=true;
 
 function upcoming(){
   const fixed=S.filter(r=>r[0]>=todayISO).map(r=>({date:r[0],type:r[1],time:r[2],who:r[3],title:r[4],notes:r[5]}));
@@ -239,48 +268,34 @@ $('q').addEventListener('input',renderArch);$('ft').addEventListener('change',re
 document.addEventListener('click',e=>{
   const s=e.target.closest('[data-date]');if(s){choose(s.dataset.date);return}
   const p=e.target.closest('[data-pick]');if(p){choose(p.dataset.pick)}
-  const c=e.target.closest('[data-cancel]');if(c)cancel(c.dataset.cancel);
+  
 });
 $('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('cmd').textContent);$('cp').textContent='Copied'}catch{$('cp').textContent='Select & copy'}setTimeout(()=>$('cp').textContent='Copy',2000)});
 
 function msg(t,k){$('fMsg').textContent=t;$('fMsg').className='msg '+(k||'')}
 $('bf').addEventListener('submit',async e=>{
-  e.preventDefault();if(!db||!sel)return;
+  e.preventDefault();if(!live||!sel)return;
   const name=$('fName').value.trim(),link=$('fLink').value.trim();
   if(!name){msg('Please add the presenter name.','err');$('fName').focus();return}
   if(link&&!/^https:\/\/\S+$/.test(link)){msg('Links need to start with https://','err');$('fLink').focus();return}
-  const date=sel,ref=db.doc('bookings/'+date);$('fGo').disabled=true;msg('Booking…');
+  const date=sel,rec={name,type:$('fType').value,title:$('fTitle').value.trim(),link,mod:$('fMod').value.trim(),notes:$('fNotes').value.trim()};
+  $('fGo').disabled=true;msg('Booking…');
   try{
-    const l=await ref.acquire({holder:myId||('t'+Math.random()),ttlMs:5000});
-    if(!l.acquired){msg('Someone is booking this date right now. Try another one.','err');$('fGo').disabled=false;return}
-    const cur=await ref.get();
-    if(cur.exists&&cur.data().name){msg('Sorry, that date was just taken.','err');sel=null;renderSlots();return}
-    await ref.set({date,name,type:$('fType').value,title:$('fTitle').value.trim(),link,mod:$('fMod').value.trim(),notes:$('fNotes').value.trim(),by:myId||'',at:new Date().toISOString()});
-    msg('Booked '+fmt(date,{weekday:'long',day:'numeric',month:'long'})+'. It now shows for everyone.','ok');
-    sel=null;$('bf').reset();$('fh').textContent='Choose a date on the left';$('fsub').textContent='Then fill in the details.';
-  }catch(err){if(err&&err.code==='invalid_argument'){writable=false;msg('Your access to this page is view-only, so you can’t book here. Ask the organiser for Contributor access.','err')}else msg('Could not save the booking. Please try again.','err');$('fGo').disabled=false}
+    const r=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({date,...rec,email:$('fEmail').value.trim(),website:$('fWeb').value})});
+    const j=await r.json();
+    if(!j.ok){msg(j.error||'Could not save the booking.','err');$('fGo').disabled=false;await load();return}
+    bookings[date]=rec;
+    msg('Booked '+fmt(date,{weekday:'long',day:'numeric',month:'long'})+'. The organiser has been emailed.','ok');
+    sel=null;$('bf').reset();$('fh').textContent='Choose a date on the left';$('fsub').textContent='Then fill in the details.';renderAll();
+  }catch(err){msg('Could not reach the booking service. Please try again.','err');$('fGo').disabled=false}
 });
-async function cancel(date){
-  try{await db.doc('bookings/'+date).delete();msg('Booking for '+dShort(date)+' cancelled.','ok')}catch{msg('Could not cancel that booking.','err')}
+async function load(){
+  try{const r=await fetch(SCRIPT_URL);const j=await r.json();const b={};(j.bookings||[]).forEach(x=>{if(x&&x.name&&OPEN.includes(x.date))b[x.date]=x});bookings=b;$('dbnote').textContent='';if(sel&&bookings[sel])sel=null;renderAll()}
+  catch{$('dbnote').textContent='Bookings could not be loaded right now; refresh to try again.'}
 }
 renderAll();
 
-(async()=>{
-  let c=window.claude;
-  for(let i=0;i<40&&!(c&&c.use);i++){await new Promise(r=>setTimeout(r,250));c=window.claude}
-  if(!c||!c.use){$('dbnote').textContent='Booking works when this page is opened on claude.ai while signed in.';return}
-  const [D,U]=await Promise.all([c.use('db'),c.use('user')]);
-  if(U){try{myId=await U.id();canEdit=!!(await U.canEdit());const w=await U.can('data.write');if(w===false)writable=false}catch{}}
-  if(!D){$('dbnote').textContent='Bookings can’t be loaded in this view. Sign in on claude.ai to book a slot.';return}
-  db=D;if(!writable)$('dbnote').textContent='You have view-only access, so you can see bookings but not add one.';
-  if(sel)$('fGo').disabled=false;
-  const timer=setTimeout(()=>{$('dbnote').textContent='Bookings can’t be reached yet; what you see may be out of date.'},10000);
-  db.collection('bookings').onSnapshot(snap=>{
-    const b={};snap.docs.forEach(x=>{const v=x.data();if(v&&v.name&&OPEN.includes(x.id))b[x.id]=v});bookings=b;
-    if(!snap.metadata.fromCache){clearTimeout(timer);if(writable)$('dbnote').textContent=''}
-    if(sel&&bookings[sel])sel=null;renderAll();
-  },()=>{clearTimeout(timer);$('dbnote').textContent='Bookings are unavailable right now.'});
-})();
+if(live){$('dbnote').textContent='Loading bookings…';load();setInterval(load,60000)}else{$('dbnote').textContent='Booking is not connected yet.'}
 }
 </script>
 </body>
